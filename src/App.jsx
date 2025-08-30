@@ -38,33 +38,45 @@ export default function App() {
   };
 
   return (
-    <div className="max-w-md mx-auto mt-10">
-      <h1 className="text-2xl font-bold text-center mb-4">Todo List App</h1>
-      <div className="flex items-center gap-2 mb-4">
-        <input
-          value={input}
-          className="border border-gray-300 p-2 rounded h-10 w-full font-mono font-bold"
-          type="text"
-          placeholder="Agregar nueva tarea"
-          onChange={(e) => setInput(e.target.value)}
-        />
-        <button
-          className="bg-blue-500 text-white px-4 py-2 rounded text-lg"
-          onClick={agregarTarea}
-        >
-          Agregar
-        </button>
-      </div>
-      <div className="space-y-3">
-        {tareas.map((tarea) => (
-          <TodoItem
-            key={tarea.id}
-            tarea={tarea}
-            toggleComplete={toggleComplete}
-            eliminarTarea={eliminarTarea}
-            editarTarea={editarTarea}
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-200 via-purple-200 to-pink-200">
+      <div className="w-full max-w-lg bg-white rounded-2xl shadow-xl p-6">
+        <h1 className="text-3xl font-extrabold text-center text-indigo-700 mb-6">
+          Todo List App
+        </h1>
+        <div className="flex items-center gap-2 mb-6">
+          <input
+            value={input}
+            className="border border-gray-300 p-3 rounded-lg w-full font-mono focus:outline-none focus:ring-2 focus:ring-indigo-400"
+            type="text"
+            placeholder="Escribe una nueva tarea..."
+            onChange={(e) => setInput(e.target.value)}
           />
-        ))}
+          <button
+            className="bg-indigo-500 hover:bg-indigo-600 text-white px-5 py-2 rounded-lg font-semibold transition"
+            onClick={agregarTarea}
+          >
+            Agregar
+          </button>
+        </div>
+
+        {/* Lista de tareas */}
+        <div className="space-y-3">
+          {tareas.length === 0 ? (
+            <p className="text-center text-gray-500 italic">
+              No hay tareas aún
+            </p>
+          ) : (
+            tareas.map((tarea) => (
+              <TodoItem
+                key={tarea.id}
+                tarea={tarea}
+                toggleComplete={toggleComplete}
+                eliminarTarea={eliminarTarea}
+                editarTarea={editarTarea}
+              />
+            ))
+          )}
+        </div>
       </div>
     </div>
   );
